@@ -1355,7 +1355,7 @@ casino_loop_entries: List[CasinoLoopEntry] = [
 
     CasinoLoopEntry("gleaming", "Gleaming", _run_gleaming, 1440),
 
-    CasinoLoopEntry("rollza", "Rollza", _run_rollza, 1440),
+    CasinoLoopEntry("rollza", "Rollza", _run_rollza, 480),
 
     CasinoLoopEntry("bighit", "BigHit", _run_bighit, 1440),
 
