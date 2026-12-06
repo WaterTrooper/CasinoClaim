@@ -209,6 +209,7 @@ api_modules = [
     "spreeAPI",
     "bighitAPI",
     "reelzappyAPI",
+    "daraAPI",
     "chipnwinAPI",
     "wildworldAPI",
     "lonestarAPI",
@@ -1203,6 +1204,10 @@ async def _run_reelzappy(channel):
     await reelzappy_uc(None, channel)
 
 
+async def _run_dara(channel):
+    await dara_uc(None, channel)
+
+
 async def _run_chipnwin(channel):
     await chipnwin_casino(None, driver, channel)
 
@@ -1375,6 +1380,8 @@ casino_loop_entries: List[CasinoLoopEntry] = [
     CasinoLoopEntry("winbonanza", "WinBonanza", _run_winbonanza, 1440),
 
     CasinoLoopEntry("reelzappy", "Reel Zappy", _run_reelzappy, 1440),
+
+    CasinoLoopEntry("dara", "Dara", _run_dara, 1440),
 
     # CasinoLoopEntry("modo", "Modo", _run_modo, 120),
     # CasinoLoopEntry("stake", "Stake", _run_stake, 120),
@@ -3132,6 +3139,16 @@ async def reelzappy_cmd(ctx):
     )
 
 
+@bot.command(name="dara")
+async def dara_cmd(ctx):
+    await ctx.send("Checking Dara for bonus...")
+    await _run_manual_casino_command(
+        ctx,
+        "Dara",
+        lambda pctx, channel: dara_uc(pctx, channel),
+    )
+
+
 @bot.command(name="wildworld")
 async def wildworld_cmd(ctx):
     await ctx.send("Checking Wild World Casino for bonus...")
@@ -3487,6 +3504,7 @@ async def _debug_worker_flow(ctx, channel, key: str):
         "spree": lambda: spree_uc(ctx, channel),
         "bighit": lambda: bighit_uc(ctx, channel),
         "reelzappy": lambda: reelzappy_uc(ctx, channel),
+        "dara": lambda: dara_uc(ctx, channel),
         "chipnwin": lambda: chipnwin_casino(ctx, driver, channel),
         "wildworld": lambda: wildworld_casino(ctx, driver, channel),
         "lonestar": lambda: lonestar_casino(ctx, driver, channel),
@@ -3769,7 +3787,7 @@ async def help_cmd(ctx):
 !chipnwin, !wildworld, !lonestar, !gains, !luckparty, !winbonanza,
 !stormrush, !scarletsands, !playtana, !cashoomo, !taofortune,
 !sweepjungle, !zumo, !jollysweeps, !sweepico, !sweepshark, !gleaming,
-!vegasway, !bighit, !rollza, !reelzappy,
+!vegasway, !bighit, !rollza, !reelzappy, !dara,
 
 Aliases:
 !luckyparty, !lp
