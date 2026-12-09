@@ -1,9 +1,9 @@
 # Drake Hooks + WaterTrooper
 # Casino Claim 3
 # Reel Zappy API
-# Version 1.0
+# Version 1.01
 # Created 2026.11.30
-# Updated 2026.11.30
+# Updated 2026.12.09
 
 import os
 import asyncio
@@ -33,7 +33,11 @@ EMAIL_INPUT_XPATH = "email"
 PASSWORD_INPUT_XPATH = "password"
 SUBMIT_LOGIN_XPATH = "button.rz-auth-form__submit"
 
-BONUS_MODAL_XPATH = "button.app-dialog__close-button"
+CLOSE_MODAL = [
+    "button.app-dialog__close-button",
+    "button.retarget-close",
+]
+
 COINS_BUTTON_XPATH = "button.coin-store-button"
 CLAIM_BUTTON_XPATH = "button.daily-bonus-collect-button"
 
@@ -97,12 +101,16 @@ async def reelzappy_uc(ctx, channel: discord.abc.Messageable):
             except Exception as e:
                 print(f"[Reel Zappy] Submit login failed: {e}")
 
-            print("[Reel Zappy] Attempting to close bonus modal...")
-            try:
-                sb.click(BONUS_MODAL_XPATH)
-                sb.wait(5)
-            except Exception as e:
-                print(f"[Reel Zappy] Bonus modal failed: {e}")
+            for selector in CLOSE_MODAL:
+                try:
+                    if sb.is_element_visible(selector):
+                        try:
+                            sb.click(selector, timeout=5)
+                        except Exception:
+                            sb.js_click(selector)
+                        print(f"[Reel Zappy] Closed modal: {selector}")
+                except Exception as e:
+                    print(f"[Reel Zappy] Skipped modal {selector}: {e}")
 
             print("[Reel Zappy] Attempting to click coins button...")
             try:
@@ -129,7 +137,7 @@ async def reelzappy_uc(ctx, channel: discord.abc.Messageable):
 
                 await channel.send("Reel Zappy Daily Bonus Unavailable.",file=discord.File(screenshot))
 
-                os.remove(screenshot)                                                              
+                os.remove(screenshot)
 
     except Exception as e:
         print(f"[Reel Zappy][ERROR] Exception during automation: {e}")
