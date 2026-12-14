@@ -1,8 +1,9 @@
 # Drake Hooks + WaterTrooper
 # Casino Claim 3
 # BigHit API
-# Version 4
-# Updated 2026.11.24
+# Version 1.0.1
+# Created 2026.11.24
+# Updated 2026.12.14
 
 import os
 import asyncio
@@ -25,7 +26,7 @@ BIGHIT_CRED = os.getenv("BIGHIT")  # format "username:password"
 
 SITE_URL = "https://bighit.us"
 
-LOGIN_BUTTON_XPATH = "//button[contains(@class,'MuiButtonBase-root MuiButton-root MuiButton-contained') and text()='Login']"
+LOGIN_BUTTON_XPATH = "//button[@type='button' and normalize-space(.)='I already have an account']"
 EMAIL_INPUT_XPATH = "email"
 PASSWORD_INPUT_XPATH = "password"
 SUBMIT_LOGIN_XPATH = "//button[contains(@class,'MuiButtonBase-root MuiButton-root MuiButton-contained') and text()='Log in']"
