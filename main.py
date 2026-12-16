@@ -208,6 +208,7 @@ api_modules = [
     "jumboAPI",
     "spreeAPI",
     "bighitAPI",
+    "sweepburgerAPI",
     "reelzappyAPI",
     "daraAPI",
     "chipnwinAPI",
@@ -1200,6 +1201,10 @@ async def _run_bighit(channel):
     await bighit_uc(None, channel)
 
 
+async def _run_sweepburger(channel):
+    await sweepburger_uc(None, channel)
+
+
 async def _run_reelzappy(channel):
     await reelzappy_uc(None, channel)
 
@@ -1368,6 +1373,8 @@ casino_loop_entries: List[CasinoLoopEntry] = [
     CasinoLoopEntry("rollza", "Rollza", _run_rollza, 480),
 
     CasinoLoopEntry("bighit", "BigHit", _run_bighit, 1440),
+
+    CasinoLoopEntry("sweepburger", "SweepBurger", _run_sweepburger, 1440),
 
     CasinoLoopEntry("rollingriches", "Rolling Riches", _run_rollingriches, 1440),
     CasinoLoopEntry("americanluck", "American Luck", _run_americanluck, 1440),
@@ -2110,6 +2117,7 @@ MANUAL_CASINO_COMMANDS = {
     "jumbo",
     "spree",
     "bighit",
+    "sweepburger",
     "zeelzappy",
     "chipnwin",
     "wildworld",
@@ -3129,6 +3137,16 @@ async def bighit_cmd(ctx):
     )
 
 
+@bot.command(name="sweepburger")
+async def sweepburger_cmd(ctx):
+    await ctx.send("Checking SweepBurger for bonus...")
+    await _run_manual_casino_command(
+        ctx,
+        "SweepBurger",
+        lambda pctx, channel: sweepburger_uc(pctx, channel),
+    )
+
+
 @bot.command(name="reelzappy")
 async def reelzappy_cmd(ctx):
     await ctx.send("Checking Reel Zappy for bonus...")
@@ -3503,6 +3521,7 @@ async def _debug_worker_flow(ctx, channel, key: str):
         "jumbo": lambda: jumbo_casino(ctx, driver, channel),
         "spree": lambda: spree_uc(ctx, channel),
         "bighit": lambda: bighit_uc(ctx, channel),
+        "sweepburger": lambda: sweepburger_uc(ctx, channel),
         "reelzappy": lambda: reelzappy_uc(ctx, channel),
         "dara": lambda: dara_uc(ctx, channel),
         "chipnwin": lambda: chipnwin_casino(ctx, driver, channel),
@@ -3787,7 +3806,7 @@ async def help_cmd(ctx):
 !chipnwin, !wildworld, !lonestar, !gains, !luckparty, !winbonanza,
 !stormrush, !scarletsands, !playtana, !cashoomo, !taofortune,
 !sweepjungle, !zumo, !jollysweeps, !sweepico, !sweepshark, !gleaming,
-!vegasway, !bighit, !rollza, !reelzappy, !dara,
+!vegasway, !bighit, !rollza, !reelzappy, !dara, !sweepburger,
 
 Aliases:
 !luckyparty, !lp
